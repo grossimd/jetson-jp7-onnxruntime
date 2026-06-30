@@ -1,4 +1,7 @@
-# onnxruntime-gpu for NVIDIA Jetson — JetPack 7 / sm_87
+# onnxruntime-gpu for NVIDIA Jetson Orin — JetPack 7 / sm_87
+
+> **Target board: Jetson Orin Nano Super (8 GB).** Developed and verified on it;
+> works on any Jetson Orin with `sm_87` (Nano / Nano Super / NX / AGX).
 
 A reproducible kit to build **onnxruntime-gpu** (CUDA + TensorRT execution
 providers) from source for **JetPack 7.2** (L4T r39.2, CUDA 13.2, TensorRT 10.16,
@@ -37,7 +40,8 @@ test that proves it.
 
 ## Requirements
 
-- NVIDIA Jetson Orin (Nano/NX/AGX), **JetPack 7.2** (L4T r39.2, CUDA 13.2, TRT 10.16)
+- NVIDIA Jetson Orin — **developed on the Orin Nano Super (8 GB)**; any Orin
+  `sm_87` works (Nano / Nano Super / NX / AGX). **JetPack 7.2** (L4T r39.2, CUDA 13.2, TRT 10.16).
 - Docker with the NVIDIA runtime (`--runtime nvidia`)
 - ~30 GB free disk, **swap recommended** (the onnxruntime build is memory-bound;
   16 GB swap is enough on an Orin Nano)
