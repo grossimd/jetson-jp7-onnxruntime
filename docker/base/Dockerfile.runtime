@@ -1,0 +1,24 @@
+# Runtime-only variant of the JP7 base: CUDA/cuDNN/TRT runtime libs, no toolkit/dev.
+# For serving images (Frigate); the fat Dockerfile stays for building wheels.
+FROM ubuntu:24.04
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends ca-certificates gnupg wget \
+ && rm -rf /var/lib/apt/lists/*
+ADD https://repo.download.nvidia.com/jetson/jetson-ota-public.asc /etc/apt/trusted.gpg.d/jetson-ota-public.asc
+RUN chmod 644 /etc/apt/trusted.gpg.d/jetson-ota-public.asc \
+ && echo "deb https://repo.download.nvidia.com/jetson/common r39.2 main" > /etc/apt/sources.list.d/nvidia-jetson.list
+
+# Runtime libs only: what onnxruntime's CUDA + TensorRT EPs actually dlopen
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      cuda-cudart-13-2 cuda-nvrtc-13-2 \
+      libcublas-13-2 libcufft-13-2 libcurand-13-2 \
+      libcudnn9-cuda-13 \
+      libnvinfer10 libnvinfer-plugin10 libnvonnxparsers10 \
+ && rm -rf /var/lib/apt/lists/*
+
+ENV LD_LIBRARY_PATH=/usr/local/cuda/lib64:/usr/lib/aarch64-linux-gnu:${LD_LIBRARY_PATH:-}
+ENV NVIDIA_VISIBLE_DEVICES=all
+ENV NVIDIA_DRIVER_CAPABILITIES=compute,utility,video

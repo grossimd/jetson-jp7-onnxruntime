@@ -19,12 +19,12 @@ python3 -m pip install --break-system-packages --no-cache-dir packaging numpy wh
   git clone --recursive --depth 1 --branch "${ORT_BRANCH}" https://github.com/microsoft/onnxruntime /opt/onnxruntime
 cd /opt/onnxruntime
 
-echo "=== [$(date)] configure+build (--parallel 3 --nvcc_threads 1) ==="
+echo "=== [$(date)] configure+build (--parallel 6 --nvcc_threads 1) ==="
 # --compile_no_warning_as_error: CUDA 13 deprecates `longlong4`; ORT 1.23 still uses
 #   the old name in contrib_ops/cuda/bert and -Werror=deprecated makes it fatal.
-# --parallel 3 --nvcc_threads 1: cicc uses 5-10 GB/job; nvcc_threads 1 caps inner
+# --parallel 6 --nvcc_threads 1: cicc uses 5-10 GB/job; nvcc_threads 1 caps inner
 #   threads so ~7 GB RAM + swap holds (no thrash). --build_wheel + skip tests = wheel only.
-./build.sh --config Release --update --build --parallel 3 --nvcc_threads 1 --build_wheel --skip_tests \
+./build.sh --config Release --update --build --parallel 6 --nvcc_threads 1 --build_wheel --skip_tests \
   --use_tensorrt \
   --cuda_home /usr/local/cuda \
   --cudnn_home /usr/lib/aarch64-linux-gnu \
